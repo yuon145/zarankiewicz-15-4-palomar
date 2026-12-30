@@ -1,0 +1,6 @@
+module
+public import LeapsInBounds.Proofs.Z14129.D1a
+@[expose] public section
+ open D1a
+namespace kr11a8
+# (53,0x3802c3faec14c73,12580,0x51c000610005a0012d,13951) (2,0x28b0005c0004b00116,15090) (30,15098,0x122e001460007c002e2,17410)

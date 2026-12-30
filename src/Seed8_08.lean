@@ -1,0 +1,15 @@
+module
+public import RootDef8
+@[expose] public section
+
+namespace EightB
+set_option maxRecDepth 75000
+set_option maxHeartbeats 12000000
+
+def root8_8 : Nat := 1266331655837136028966251778967077258919219030482716955050425961665391017940021816783271883871073071840375286121300412062137537914854857820102292720843476403325528369126044631040
+theorem start8_8 : start8 [896,608,280,134,81] root8_8 := by
+  unfold start8
+  decide +kernel
+
+end EightB
+#print axioms EightB.start8_8

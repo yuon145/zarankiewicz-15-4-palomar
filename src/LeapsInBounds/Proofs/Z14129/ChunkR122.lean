@@ -1,0 +1,6 @@
+module
+public import LeapsInBounds.Proofs.Z14129.D12
+@[expose] public section
+ open D12
+namespace kr122
+# 50 (51,504455,2,4194309,21) (31,0x53200001002910032e,9239)

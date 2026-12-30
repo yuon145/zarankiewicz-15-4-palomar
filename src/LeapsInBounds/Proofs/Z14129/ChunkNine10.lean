@@ -1,0 +1,6 @@
+module
+public import LeapsInBounds.Proofs.Z14129.DN
+@[expose] public section
+ open DN
+namespace kna
+# (95,504500462399,10830,24117288,11115) (28,11122,599786353,20216)

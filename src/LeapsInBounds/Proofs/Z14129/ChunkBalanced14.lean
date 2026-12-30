@@ -1,0 +1,6 @@
+module
+public import LeapsInBounds.Proofs.Z14129.DB
+@[expose] public section
+ open DB
+namespace kbe
+# (62,0x70e8d9157a19525,47195,1975521868,83957) (0x1b90d8ffbe4f2f9301,84091,25165858,84423) (1,22020142,84736)

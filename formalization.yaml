@@ -1,0 +1,151 @@
+version: "v0.4"
+project:
+  name: "The exact Zarankiewicz number z(15,15;4,4) = 145"
+  description: >-
+    A 15 by 15 Boolean matrix with no all-ones submatrix on four distinct
+    rows and four distinct columns has at most 145 ones, and some such matrix
+    has exactly 145 ones. Equivalently, 145 is the maximum number of edges
+    in a simple bipartite graph with 15 vertices in each part and no K_{4,4}.
+    This Lean development checks a witness and excludes weight 146 by a
+    deletion bound for order 14, a degree split and finite case proofs.
+  authors: [yuon145]
+  responsible_maintainers: [yuon145]
+  license: "MIT"
+
+classification:
+  arxiv: [math.CO]
+  msc2020: [05C35]
+
+sources:
+  - title: "Add an attested Lean upper bound of 145 for zarankiewicz-15-4"
+    id: "https://github.com/daniel-munro/leaps-in-bounds/pull/926"
+    type: "web discussion"
+    location: "Proof outline and upper-bound certificate for zarankiewicz-15-4"
+    relationship: formalizes
+    contributors:
+      - name: yuon145
+        role: "Problem selection, direction of verification and submission"
+    note: >-
+      The prior public submission presents the AI-assisted argument for
+      the upper bound. Leaps in Bounds lists it as Attested. The exact-value
+      development predates this module port.
+  - title: "A 15 by 15 matrix of weight 145 avoiding the all-one 4 by 4 submatrix"
+    id: "https://github.com/daniel-munro/leaps-in-bounds/blob/fc842d169def986ba9802315521ddcd3bfbd10c3/certificates/zarankiewicz/zarankiewicz-15-4-lower-145.yml"
+    type: other
+    location: "Lower-bound certificate, matrix rows"
+    relationship: formalizes
+    contributors:
+      - name: pinetail-a
+        role: "Submitted the witness"
+      - name: Antigravity
+        role: "AI agent credited for the search in the certificate"
+    note: "Witness.lean checks this matrix with the first column at bit zero."
+  - title: "Two exact Zarankiewicz numbers: z(13,14;4,4) = 122 and z(14,14;4,4) = 129"
+    authors: [Moshe Barak]
+    id: "https://doi.org/10.5281/zenodo.25423323"
+    type: paper
+    location: "Upper bound at (14,14;4,4)"
+    relationship: adapts
+    note: >-
+      The development incorporates a port of the order-14 upper-bound proof
+      and uses it to constrain deletions at order 15. The order-14 theorem is
+      proved within the dependency graph. The earlier upper bound of 147 at
+      order 15 is context for the improvement.
+  - title: "Zarankiewicz Numbers and Bipartite Ramsey Numbers"
+    authors: [Alex Collins, Alexander Riasanovsky, John Wallace, Stanisław Radziszowski]
+    id: "https://arxiv.org/abs/1604.01257"
+    type: paper
+    relationship: background
+    location: "Table 5, entry (15,15)"
+    note: "The earlier upper bound 151 gives historical context for this finite extremal problem."
+
+related_formalizations:
+  - id: "https://github.com/yuon145/zarankiewicz-15-4-lean/tree/bf61568638dc4dde8e34e8462eccf5438e3e4729"
+    relationship: adapts
+    note: >-
+      This module port carries forward the existing Lean equality z15_4_4 and
+      its injection formulation by_injections in Exact15.lean. It adds
+      independent Challenge and Solution entry modules and a Comparator target.
+  - id: "https://github.com/daniel-munro/leaps-in-bounds/tree/fc842d169def986ba9802315521ddcd3bfbd10c3/formal/LeapsInBounds/Proofs/Z14129"
+    relationship: adapts
+    note: >-
+      The included adaptation of Barak's order-14 development supplies
+      Ten.order14 through Public14.lean. The original third-party notices
+      and license texts are retained.
+
+status:
+  scope: >-
+    The single stated equality for 15 by 15 Boolean matrices, in the form
+    of an existence statement and a universal upper bound. Counts of proof
+    holes refer to the solution. Challenge contains one deliberate statement
+    placeholder and is outside the solution import graph.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+  main_results:
+    - declaration: Zarankiewicz15.exact_15_4
+      file: src/Solution.lean
+      comparator_config: comparator.json
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      literature_dependencies: []
+
+automation:
+  methods:
+    - method: agent
+      framework: ChatGPT
+      models: ["ChatGPT 6.3 Astra Pro"]
+      tool_setup: >-
+        yuon145 used ChatGPT for most of the work. Under yuon145's direction,
+        ChatGPT developed the order-15 upper-bound argument and wrote the
+        original Lean formalization and checking programs.
+    - method: agent
+      framework: OpenAI Codex
+      models: ["Codex 6.3 Astra Ultra"]
+      tool_setup: >-
+        yuon145 used this model occasionally for review.
+    - method: agent
+      framework: ChatGPT
+      models: []
+      tool_setup: >-
+        Separate AI review sessions examined the port, provenance, solution
+        export and kernel logs, and repeated statement, axiom and control
+        checks. The exact model for each review session is unconfirmed.
+  notes: >-
+    yuon145 selected the problem, directed verification and requested separate
+    AI reviews. As the human author and maintainer, yuon145 takes responsibility
+    for the formalization and its attribution, investigates reports of errors
+    and coordinates corrections. The model labels and relative usage are
+    self-reported. AI assistance also covered the module port, local builds,
+    export checks, kernel runs and documentation. Earlier notes mention the
+    Codex environment for the port and local testing. The records do not
+    identify the model used for each run.
+
+review:
+  status: agent-reviewed
+  reviewers: ["ChatGPT (separate AI review)", "OpenAI Codex (occasional review assistance)"]
+  notes: >-
+    Local Lean 4.36.0 and con-ron replays accepted the same solution export.
+    The separate review rechecked the target, axioms and controls and inspected
+    both full replay records. It did not repeat those full replays. No claim
+    of human peer review, a full NanoDa verdict or Palomar acceptance is made.
+
+fidelity:
+  divergences: >-
+    The challenge states attainability and a universal bound together.
+    Arbitrary injections from Fin 4 into Fin 15 encode distinct row and
+    column choices without a contiguity requirement. Earlier Lean sources
+    also express the result via a maximum. The bipartite graph formulation
+    is explanatory. No wider family of parameters is claimed.
+alignment:
+  namespace: Zarankiewicz15
+  statements:
+    - source: "The order-15 upper bound and the weight-145 construction"
+      lean: Zarankiewicz15.exact_15_4
+      module: Solution
+      status: proved
+      note: "The proof term uses Zarankiewicz15.by_injections."
+acknowledgements: >-
+  The witness is credited to pinetail-a and Antigravity. Moshe Barak supplied
+  the order-14 upper bound. The README credits Robert Foster's separate
+  confirmation and identifies the sources of the adapted Lean files.

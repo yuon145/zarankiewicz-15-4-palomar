@@ -1,0 +1,12 @@
+module
+public import QuickDefs
+@[expose] public section
+
+namespace Review73
+set_option maxRecDepth 45000
+set_option maxHeartbeats 10000000
+def word28 : List Nat := [3, 5, 25, 41, 50, 74, 76, 82, 84, 148, 162, 164, 168, 193]
+def tree28 : Cert := .node [(14078,.node []),(5886,.node [(12141,.node []),(12237,.node []),(15221,.node []),(15225,.node []),(15317,.node []),(15321,.node []),(16325,.node [])]),(6078,.node [(12141,.node []),(15221,.node []),(15225,.node []),(16229,.node [])]),(9982,.node [(15225,.node []),(15321,.node []),(15733,.node [])]),(11006,.node [(15733,.node []),(15829,.node [])]),(11518,.node [(14197,.node []),(15221,.node []),(15317,.node []),(16325,.node [])]),(11710,.node [(14197,.node []),(15063,.node []),(15213,.node []),(15221,.node []),(15225,.node []),(15309,.node []),(16229,.node [])]),(12014,.node [(15289,.node []),(15829,.node [])]),(12141,.node [(15798,.node [])]),(12237,.node [(13566,.node []),(13758,.node []),(14014,.node []),(14074,.node []),(15606,.node [])]),(13054,.node [(15733,.node []),(15829,.node [])]),(13566,.node [(15221,.node []),(15317,.node []),(16325,.node [])]),(13758,.node [(15063,.node []),(15221,.node []),(15317,.node []),(15321,.node []),(16325,.node [])]),(13950,.node []),(14014,.node [(15221,.node []),(15317,.node []),(15321,.node []),(16325,.node [])]),(14039,.node [(15225,.node []),(15292,.node []),(16300,.node [])]),(14046,.node [(15289,.node [])]),(14062,.node [(15829,.node [])]),(14070,.node [(15225,.node []),(15321,.node [])]),(14074,.node [(15221,.node []),(15317,.node []),(16325,.node [])]),(14076,.node []),(14197,.node []),(14204,.node []),(14268,.node [(15063,.node [])]),(14293,.node []),(14300,.node []),(15063,.node [(15804,.node [])]),(15094,.node []),(15097,.node []),(15100,.node []),(15213,.node [(15798,.node [])]),(15221,.node [(15798,.node []),(15804,.node [])]),(15225,.node [(15798,.node [])]),(15228,.node [(15798,.node [])]),(15289,.node [(16102,.node [])]),(15292,.node [(15733,.node [])]),(15309,.node [(15798,.node [])]),(15317,.node []),(15321,.node []),(15324,.node []),(15606,.node []),(15612,.node []),(15733,.node []),(15740,.node []),(15798,.node []),(15804,.node []),(15829,.node []),(15836,.node []),(16102,.node []),(16108,.node []),(16229,.node []),(16236,.node []),(16300,.node []),(16325,.node []),(16332,.node [])]
+theorem cert28 : Quick74.tested word28 [8176, 15182, 13501, 12179, 15467, 9191, 7711, 511] 66 tree28 = true := by decide +kernel
+end Review73
+#print axioms Review73.cert28
